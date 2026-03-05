@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construtora Premium - Construcao e Remodelacao</title>
+    <style>
+        :root {
+            --bg-dark: #141414;
+            --bg-mid: #1f1f1f;
+            --accent: #f2b705;
+            --text: #1b1b1b;
+            --muted: #666;
+            --light: #f7f7f7;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            scroll-behavior: smooth;
+            background: var(--white);
+        }
+
+        .container {
+            width: min(1160px, 92%);
+            margin: 0 auto;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        .hero {
+            min-height: 92vh;
+            background:
+                linear-gradient(110deg, rgba(0, 0, 0, 0.78) 20%, rgba(0, 0, 0, 0.48) 60%, rgba(0, 0, 0, 0.6) 100%),
+                url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding-top: 88px;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            color: var(--white);
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 4rem);
+            line-height: 1.1;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            margin: 20px 0 28px;
+            font-size: clamp(1rem, 1.9vw, 1.2rem);
+            max-width: 640px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .stats {
+            background: var(--bg-dark);
+            padding: 38px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat {
+            text-align: center;
+            color: var(--white);
+            padding: 8px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .stat span {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.82);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        section {
+            padding: 88px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: clamp(1.45rem, 3vw, 2.1rem);
+            margin: 0 0 14px;
+            letter-spacing: 0.8px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            max-width: 730px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .about {
+            background: var(--white);
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin: 0 0 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .about-image {
+            min-height: 380px;
+            border-radius: 8px;
+            background: url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        .services {
+            background: var(--light);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #ececec;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 18px 16px 22px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            margin: 0;
+            color: #4d4d4d;
+            line-height: 1.6;
+            font-size: 0.94rem;
+        }
+
+        .projects {
+            background: var(--white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .project {
+            position: relative;
+            min-height: 280px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .project img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-caption {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 16px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.78) 100%);
+            color: var(--white);
+        }
+
+        .project-caption strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .project-caption span {
+            font-size: 0.86rem;
+            color: rgba(255, 255, 255, 0.85);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact {
+            background: var(--bg-mid);
+            color: var(--white);
+        }
+
+        .contact .section-subtitle {
+            color: rgba(255, 255, 255, 0.76);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+            font-size: 1.02rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .map-wrapper {
+            width: min(980px, 100%);
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 380px;
+            border: 0;
+            display: block;
+            filter: saturate(0.85) contrast(1.05);
+        }
+
+        .map-link-wrap {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #0f0f0f;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 20px 14px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                justify-content: center;
+                padding: 14px 0;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px 16px;
+            }
+
+            .hero {
+                min-height: 84vh;
+                padding-top: 130px;
+            }
+
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 280px;
+            }
+
+            .cards,
+            .projects-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 72px 0;
+            }
+
+            .map-wrapper iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#home">Construtora Premium</a>
+            <nav>
+                <a href="#about">Sobre</a>
+                <a href="#services">Servicos</a>
+                <a href="#projects">Projectos</a>
+                <a href="#contact">Contactos</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <span class="hero-kicker">Construcao e Remodelacao de Excelencia</span>
+            <h1>Construimos Espacos Solidos para o Seu Futuro</h1>
+            <p>Mais de uma decada a entregar obras residenciais e comerciais com rigor tecnico, prazos cumpridos e
+                acabamento premium.</p>
+            <a class="btn" href="#contact">Solicitar Orcamento</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat"><strong>250+</strong><span>Projectos Concluidos</span></div>
+            <div class="stat"><strong>12</strong><span>Anos de Experiencia</span></div>
+            <div class="stat"><strong>40</strong><span>Profissionais em Campo</span></div>
+            <div class="stat"><strong>98%</strong><span>Clientes Satisfeitos</span></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container about-layout">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align:left;">Quem Somos</h2>
+                <p>Na Construtora Premium transformamos ideias em estruturas duradouras. Actuamos em construcao nova,
+                    ampliacoes e remodelacoes integrais para clientes particulares e empresariais.</p>
+                <p>Aliamos engenharia, arquitectura e gestao de obra para controlar cada etapa com eficiencia,
+                    transparencia e foco total na qualidade final.</p>
+                <a class="btn" href="#services">Ver Servicos</a>
+            </div>
+            <div class="about-image" aria-label="Equipa em obra"></div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Os Nossos Servicos</h2>
+            <p class="section-subtitle">Solucoes completas para construir, renovar e valorizar o seu patrimonio com
+                seguranca, planeamento e acabamentos de alto nivel.</p>
+            <div class="cards">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80"
+                        alt="Construcao de moradias">
+                    <div class="card-body">
+                        <h3>Construcao de Moradias</h3>
+                        <p>Planeamento e execucao completa da fundacao ao acabamento, com controlo tecnico permanente.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80"
+                        alt="Remodelacao interior">
+                    <div class="card-body">
+                        <h3>Remodelacao</h3>
+                        <p>Reabilitacao de interiores e exteriores com design funcional e materiais de elevada duracao.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80"
+                        alt="Gestao de obra">
+                    <div class="card-body">
+                        <h3>Gestao de Obra</h3>
+                        <p>Coordenacao de equipas, fornecedores e prazos para entregas seguras e sem surpresas.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1465800872432-4d7d4e8b8c13?auto=format&fit=crop&w=900&q=80"
+                        alt="Projectos personalizados">
+                    <div class="card-body">
+                        <h3>Projectos Personalizados</h3>
+                        <p>Desenho tecnico e execucao sob medida para responder ao seu estilo e orcamento.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Projectos em Destaque</h2>
+            <p class="section-subtitle">Trabalhos recentes que mostram a nossa capacidade de executar obras robustas,
+                modernas e orientadas para resultado.</p>
+            <div class="projects-grid">
+                <article class="project">
+                    <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=1100&q=80"
+                        alt="Condominio residencial">
+                    <div class="project-caption">
+                        <strong>Condominio Residencial</strong>
+                        <span>Porto</span>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=80"
+                        alt="Edificio comercial">
+                    <div class="project-caption">
+                        <strong>Edificio Comercial</strong>
+                        <span>Matosinhos</span>
+                    </div>
+                </article>
+                <article class="project">
+                    <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1100&q=80"
+                        alt="Remodelacao premium">
+                    <div class="project-caption">
+                        <strong>Remodelacao Premium</strong>
+                        <span>Vila Nova de Gaia</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contactos</h2>
+            <p class="section-subtitle">Fale com a nossa equipa para receber uma proposta tecnica detalhada para o seu
+                projecto.</p>
+
+            <div class="contact-info">
+                <p>Rua de Brito Capelo, 371 - Matosinhos, Portugal</p>
+                <p>+351 912 345 678</p>
+                <p>geral@construtopremium.pt</p>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe
+                    title="Mapa da localizacao da Construtora Premium"
+                    src="https://www.google.com/maps?q=Rua+de+Brito+Capelo,+371,+Matosinhos,+Portugal&z=16&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-link-wrap">
+                <a class="btn"
+                    href="https://www.google.com/maps/search/?api=1&query=Rua+de+Brito+Capelo,+371,+Matosinhos,+Portugal"
+                    target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Construtora Premium - Todos os direitos reservados
+    </footer>
+</body>
+
+</html>
